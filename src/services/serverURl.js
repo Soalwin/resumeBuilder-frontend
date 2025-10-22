@@ -1,0 +1,1 @@
+export const serverURL  = 'https://resumebuildernew-ehbo.onrender.com'
