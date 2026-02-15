@@ -1,1 +1,1 @@
-export const serverURL  = 'https://resumebuildernew-ehbo.onrender.com'
+export const serverURL  = 'http://localhost:3000'

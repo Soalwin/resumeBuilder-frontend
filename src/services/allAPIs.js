@@ -24,7 +24,8 @@ export const deleteHistoryAPI = async(id)=>{
 }
 
 export const getAResumeAPI=  async(id) =>{
-return await commonAPI("get",`${serverURL}/history`,"")
+    // fetch a single resume/history item by id
+    return await commonAPI("get", `${serverURL}/history/${id}`, "")
 }
 
 //updatae a REsume :put,

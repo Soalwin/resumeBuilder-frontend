@@ -10,7 +10,7 @@ import { CiLinkedin } from "react-icons/ci";
 const Footer = () => {
   return (
     <div>
-      <div className='bg text-center p-4 '>
+      <div className='bg text-center text-white p-4 '>
         <h1>Contact Us</h1>
         <h6><TfiEmail /> soalwinthomas123@gmail.com</h6>
         <h6><FaPhone /> 9847577762</h6>

@@ -7,7 +7,6 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Stack from '@mui/material/Stack';
 import { getAResumeAPI, updateResumeAPI } from '../services/allAPIs';
-import { resume } from 'react-dom/server';
 import Swal from 'sweetalert2'
 
 
@@ -34,7 +33,13 @@ const Edit = ({ resumeId, onUpdate }) => {
   console.log(resumeId);
 
   const [open, setOpen] = React.useState(false);
-  const handleOpen = () => setOpen(true);
+  const handleOpen = async () => {
+    // ensure we have the latest resume data before showing the modal
+    if (resumeId) {
+      await getAResume()
+    }
+    setOpen(true)
+  };
   const handleClose = () => setOpen(false);
 
   const [resumeDetails, setResumeDetails] = useState({
@@ -73,12 +78,15 @@ const Edit = ({ resumeId, onUpdate }) => {
 
   const addSkill = (skill) => {
     console.log(skill);
-    if (resumeDetails.skills?.includes(skill)) {
+    const trimmed = (skill || "").trim()
+    if (!trimmed) return
+    if (resumeDetails.skills?.includes(trimmed)) {
       alert("skill already exist")
-    } else {
-      //add new skill
-      setResumeDetails(data => ({ ...data, skills: [...(data.skills || []), skill] }))
+      return
     }
+    // add new skill
+    setResumeDetails(data => ({ ...data, skills: [...(data.skills || []), trimmed] }))
+    setInputSkill("")
 
   }
 
@@ -88,7 +96,10 @@ const Edit = ({ resumeId, onUpdate }) => {
   const getAResume = async () => {
     const result = await getAResumeAPI(resumeId)
     console.log(result);
-    setResumeDetails(result.data)
+    if (result && result.data) {
+      setResumeDetails(result.data)
+    }
+    return result
 
   }
 
@@ -159,8 +170,9 @@ const Edit = ({ resumeId, onUpdate }) => {
                 <TextField value={resumeDetails?.personalData?.email} onChange={e => setResumeDetails({ ...resumeDetails, personalData: { ...resumeDetails.personalData, email: e.target.value } })} id="standard-email" label="Email" variant="standard" />
                 <TextField value={resumeDetails?.personalData?.phoneNumber} onChange={e => setResumeDetails({ ...resumeDetails, personalData: { ...resumeDetails.personalData, phoneNumber: e.target.value } })} id="standard-phone" label="Phone Number" variant="standard" />
                 <TextField value={resumeDetails?.personalData?.github} id="standard-github" label="Github Profile Link" variant="standard" />
-                <TextField value={resumeDetails?.personalData?.linkedIn} id="standard-linkedin" label="LinkedIn profile Link" variant="standard" />
-                <TextField value={resumeDetails?.personalData?.portfolio} id="standard-portfolio" label="portfolio link" variant="standard" />
+                <TextField value={resumeDetails?.personalData?.github} onChange={e => setResumeDetails({ ...resumeDetails, personalData: { ...resumeDetails.personalData, github: e.target.value } })} id="standard-github" label="Github Profile Link" variant="standard" />
+                <TextField value={resumeDetails?.personalData?.linkedIn} onChange={e => setResumeDetails({ ...resumeDetails, personalData: { ...resumeDetails.personalData, linkedIn: e.target.value } })} id="standard-linkedin" label="LinkedIn profile Link" variant="standard" />
+                <TextField value={resumeDetails?.personalData?.portfolio} onChange={e => setResumeDetails({ ...resumeDetails, personalData: { ...resumeDetails.personalData, portfolio: e.target.value } })} id="standard-portfolio" label="portfolio link" variant="standard" />
               </div>
             </div>
           </Typography>
@@ -168,14 +180,10 @@ const Edit = ({ resumeId, onUpdate }) => {
             <div>
               <h3 className='mt-3'>Education Details</h3>
               <div className='d-flex row p-3'>
-                <TextField value={resumeDetails?.education
-                  ?.course} id="standard-course" label="Course" variant="standard" />
-                <TextField value={resumeDetails?.education
-                  ?.college} id="standard-college" label=" College" variant="standard" />
-                <TextField value={resumeDetails?.education
-                  ?.university} id="standard-university" label="University" variant="standard" />
-                <TextField value={resumeDetails?.education
-                  ?.year} id="standard-year" label="Year of passout" variant="standard" />
+                <TextField value={resumeDetails?.education?.course} onChange={e => setResumeDetails({ ...resumeDetails, education: { ...resumeDetails.education, course: e.target.value } })} id="standard-course" label="Course" variant="standard" />
+                <TextField value={resumeDetails?.education?.college} onChange={e => setResumeDetails({ ...resumeDetails, education: { ...resumeDetails.education, college: e.target.value } })} id="standard-college" label=" College" variant="standard" />
+                <TextField value={resumeDetails?.education?.university} onChange={e => setResumeDetails({ ...resumeDetails, education: { ...resumeDetails.education, university: e.target.value } })} id="standard-university" label="University" variant="standard" />
+                <TextField value={resumeDetails?.education?.year} onChange={e => setResumeDetails({ ...resumeDetails, education: { ...resumeDetails.education, year: e.target.value } })} id="standard-year" label="Year of passout" variant="standard" />
 
               </div>
             </div>
@@ -186,14 +194,10 @@ const Edit = ({ resumeId, onUpdate }) => {
             <div>
               <h3 className='mt-3'>Professional Details</h3>
               <div className='d-flex row p-3'>
-                <TextField value={resumeDetails?.experience
-                  ?.jobRole} id="standard-job" label="Job or Internship" variant="standard" />
-                <TextField value={resumeDetails?.experience
-                  ?.company} id="standard-company" label=" Company Name" variant="standard" />
-                <TextField value={resumeDetails?.experience
-                  ?.location} id="standard-joblocation" label="Location" variant="standard" />
-                <TextField value={resumeDetails?.experience
-                  ?.duration} id="standard-duration" label="Duration" variant="standard" />
+                <TextField value={resumeDetails?.experience?.jobRole} onChange={e => setResumeDetails({ ...resumeDetails, experience: { ...resumeDetails.experience, jobRole: e.target.value } })} id="standard-job" label="Job or Internship" variant="standard" />
+                <TextField value={resumeDetails?.experience?.company} onChange={e => setResumeDetails({ ...resumeDetails, experience: { ...resumeDetails.experience, company: e.target.value } })} id="standard-company" label=" Company Name" variant="standard" />
+                <TextField value={resumeDetails?.experience?.location} onChange={e => setResumeDetails({ ...resumeDetails, experience: { ...resumeDetails.experience, location: e.target.value } })} id="standard-joblocation" label="Location" variant="standard" />
+                <TextField value={resumeDetails?.experience?.duration} onChange={e => setResumeDetails({ ...resumeDetails, experience: { ...resumeDetails.experience, duration: e.target.value } })} id="standard-duration" label="Duration" variant="standard" />
 
               </div>
             </div>
@@ -204,12 +208,18 @@ const Edit = ({ resumeId, onUpdate }) => {
               <h3>skills</h3>
               <Box sx={{ width: '100%' }}>
                 <Stack spacing={2}>
-                  <TextField onChange={e => setInputSkill(e.target.value)} id="standard-job" label="add skill" variant="standard" />
+                  <TextField value={inputSkill} onChange={e => setInputSkill(e.target.value)} id="standard-job" label="add skill" variant="standard" />
                   <Button onClick={() => addSkill(inputSkill)} sx={{ maxWidth: '40px' }} variant="text"> add</Button>
                 </Stack>
                 <div>
                   <h5>Selected:</h5>
-                  <Button variant='outlined'>React</Button>
+                  {resumeDetails?.skills?.length > 0 ? (
+                    resumeDetails.skills.map((s, idx) => (
+                      <Button key={idx} onClick={() => handleRemoveSkill(s)} variant="outlined" sx={{ mr: 1, mb: 1 }}>{s}</Button>
+                    ))
+                  ) : (
+                    <Typography variant="body2">No skills added</Typography>
+                  )}
                 </div>
               </Box>
             </div>

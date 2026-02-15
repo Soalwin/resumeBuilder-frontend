@@ -10,10 +10,10 @@ const Landing = () => {
 
         <div className='row'>
           <div className="col-4"></div>
-          <div className="col-4 box py-5 border rounded text-center mt-5 text-white">
+          <div className="col-4 box py-5 border rounded text-center mt-5 text-black">
             <h4>Designed to get hired</h4>
             <h5> Your skills, your story, your next job, -all in one.</h5>
-                  <Link to={'/resumeGenerator'}><Button  sx={{backgroundColor:'rgb(50,150,145)'}} className='text-white'>make your resume</Button></Link>
+                  <Link to={'/resumeGenerator'}><Button  sx={{backgroundColor:'rgb(50,150,145)'}} className='text-black'>make your resume</Button></Link>
 
           </div>
           <div className="col-4">
@@ -84,17 +84,21 @@ Join thousands of job-seekers who’ve fast-tracked their careers with a résum�
               </div>
               <div className='col-6 '>
                 <div className='row '>
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>  
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" alt="" style={{height:"100px"}} /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>  
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" alt="" style={{height:"100px"}} /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" alt="" style={{height:"100px"}} /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" alt="" style={{height:"100px"}} /></div>
                 </div>
                 <div className='row'>
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>  
-                  <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" />
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>  
+                  <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" />
                 </div>
-                <div className="col-3 align-right"><img src="https://rukminim2.flixcart.com/image/480/480/k7m8brk0/action-figure/e/f/v/ultra-instinct-pvc-mini-action-figure-goku-3-model-toy-pla-original-imafptguzb3afzqb.jpeg?q=90" style={{height:"100px"}} alt="" /></div>
+                <div className="col-3 align-right"><img src="https://cdn.pixabay.com/photo/2019/03/18/09/38/feedback-4062738_1280.jpg" style={{height:"100px"}} alt="" /></div>
                   
                 </div>
               </div>
