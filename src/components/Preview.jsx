@@ -176,13 +176,12 @@ try{
           }
 
           {/* skills */}
-          <Divider> Skills</Divider>
-          <Stack direction={"row"} justifyContent={"space-evenly"}>
-            <Button varient='contained'>React</Button>
-            <Button varient='contained'>React</Button>
-            <Button varient='contained'>React</Button>
-            <Button varient='contained'>React</Button>
-          </Stack>
+          <Divider>Skills</Divider>
+
+            <Typography>
+              {formData?.skills?.join(", ")}
+            </Typography>
+                      
         </Paper>
       </Box>
 
